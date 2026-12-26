@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wards &amp; Beds — MediCare HMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="stats-grid mb-4" id="wardStats"></div>
+        <div id="wardsContainer"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Admit Patient Modal -->
+  <div class="modal-backdrop" id="admitModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="admitModalTitle">Admit Patient</h3>
+        <button type="button" class="modal-close" data-close-modal="admitModal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="admitForm" novalidate>
+        <div class="modal-body">
+          <div id="admitError" class="alert alert-danger mb-3 hidden"></div>
+          <input type="hidden" id="admitWardId" />
+          <input type="hidden" id="admitBedId" />
+          <p class="text-sm text-secondary mb-3" id="admitBedInfo"></p>
+          <div class="form-group">
+            <label class="form-label" for="admitPatient">Select Patient *</label>
+            <select id="admitPatient" class="form-control" required></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="admitModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Admission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Discharge Patient Modal -->
+  <div class="modal-backdrop" id="dischargeModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Bed Occupancy Details</h3>
+        <button type="button" class="modal-close" data-close-modal="dischargeModal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="dischargeError" class="alert alert-danger mb-3 hidden"></div>
+        <div id="dischargeDetails" class="bill-summary-box"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="dischargeModal">Close</button>
+        <a href="billing.html" class="btn btn-outline hidden" id="goBillingLink">Open Billing</a>
+        <button type="button" class="btn btn-danger" id="confirmDischargeBtn">Discharge Patient</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/wards.js"></script>
+</body>
+</html>

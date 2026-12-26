@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments — MediCare HMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="apptSearch" placeholder="Search patient, doctor, reason..." />
+            </div>
+            <select id="statusFilter" class="form-control" style="width:auto;">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <input type="date" id="dateFilter" class="form-control" style="width:auto;" title="Filter by date" />
+          </div>
+          <button type="button" class="btn btn-primary" id="bookApptBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Book Appointment
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap" id="appointmentsTableWrap"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Book / Reschedule Appointment Modal -->
+  <div class="modal-backdrop" id="apptModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="apptModalTitle">Book Appointment</h3>
+        <button type="button" class="modal-close" data-close-modal="apptModal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="apptForm" novalidate>
+        <div class="modal-body">
+          <div id="apptFormError" class="alert alert-danger mb-3 hidden"></div>
+          <div id="doctorScheduleHint" class="alert alert-info mb-3 hidden"></div>
+          <input type="hidden" id="apptId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="aPatient">Patient *</label>
+              <select id="aPatient" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aDoctor">Doctor *</label>
+              <select id="aDoctor" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aDate">Date *</label>
+              <input type="date" id="aDate" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aTime">Time *</label>
+              <input type="time" id="aTime" class="form-control" required />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="aReason">Reason for Visit *</label>
+              <textarea id="aReason" class="form-control" required placeholder="Describe symptoms or visit purpose..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="apptModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveApptBtn">Confirm Appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/appointments.js"></script>
+</body>
+</html>

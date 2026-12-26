@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctors — MediCare HMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="doctorSearch" placeholder="Search doctor, specialization, department..." />
+            </div>
+            <select id="deptFilter" class="form-control" style="width:auto;">
+              <option value="">All Departments</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" id="addDoctorBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Doctor
+          </button>
+        </div>
+
+        <div class="doctor-grid" id="doctorGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Doctor Modal -->
+  <div class="modal-backdrop" id="doctorModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="doctorModalTitle">Add Doctor</h3>
+        <button type="button" class="modal-close" data-close-modal="doctorModal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="doctorForm" novalidate>
+        <div class="modal-body">
+          <div id="doctorFormError" class="alert alert-danger mb-3 hidden"></div>
+          <input type="hidden" id="doctorId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="dName">Doctor Name *</label>
+              <input type="text" id="dName" class="form-control" required placeholder="Dr. Alex Morgan" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dDepartment">Department *</label>
+              <input type="text" id="dDepartment" class="form-control" required placeholder="Cardiology" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="dSpec">Specialization *</label>
+              <input type="text" id="dSpec" class="form-control" required placeholder="e.g. Interventional Cardiologist" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dPhone">Phone *</label>
+              <input type="tel" id="dPhone" class="form-control" required placeholder="555-0210" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dEmail">Email</label>
+              <input type="email" id="dEmail" class="form-control" placeholder="doctor@medicare.local" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dFee">Consultation Fee ($) *</label>
+              <input type="number" id="dFee" class="form-control" min="0" step="0.01" required placeholder="150" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dStart">Start Time *</label>
+              <input type="time" id="dStart" class="form-control" required value="09:00" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dEnd">End Time *</label>
+              <input type="time" id="dEnd" class="form-control" required value="17:00" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Available Days *</label>
+              <div class="day-chips" id="dDays">
+                <label class="day-chip"><input type="checkbox" value="Mon" /><span>Mon</span></label>
+                <label class="day-chip"><input type="checkbox" value="Tue" /><span>Tue</span></label>
+                <label class="day-chip"><input type="checkbox" value="Wed" /><span>Wed</span></label>
+                <label class="day-chip"><input type="checkbox" value="Thu" /><span>Thu</span></label>
+                <label class="day-chip"><input type="checkbox" value="Fri" /><span>Fri</span></label>
+                <label class="day-chip"><input type="checkbox" value="Sat" /><span>Sat</span></label>
+                <label class="day-chip"><input type="checkbox" value="Sun" /><span>Sun</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="doctorModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/doctors.js"></script>
+</body>
+</html>

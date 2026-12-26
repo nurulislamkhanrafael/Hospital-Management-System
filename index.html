@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — MediCare HMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="login-page">
+    <section class="login-hero">
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <div>
+            <div style="font-size:19px;font-weight:800;letter-spacing:-0.01em;">MediCare HMS</div>
+            <div style="font-size:12px;opacity:0.8;">Hospital Management System</div>
+          </div>
+        </div>
+
+        <h1>Modern care coordination, all in one place.</h1>
+        <p>Manage patients, doctors, scheduling, prescriptions, inpatient beds, and billing with smart rules and role-based access — powered entirely in your browser.</p>
+
+        <div class="hero-features">
+          <div class="hero-feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            Role-based dashboards
+          </div>
+          <div class="hero-feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            Smart conflict checks
+          </div>
+          <div class="hero-feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            Visual ward &amp; bed grid
+          </div>
+          <div class="hero-feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            Printable Rx &amp; invoices
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:12px;opacity:0.75;position:relative;z-index:1;">
+        Fictional sample data stored locally in <code>localStorage</code>. No backend required.
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 style="font-size:22px;font-weight:800;letter-spacing:-0.02em;">Welcome back</h2>
+            <p class="text-muted text-sm">Sign in to access your hospital workspace</p>
+          </div>
+          <button type="button" class="btn btn-icon" id="loginThemeToggle" title="Toggle theme" aria-label="Toggle theme"></button>
+        </div>
+
+        <div id="loginError" class="alert alert-danger mb-3 hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate class="flex-col gap-3">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="name@medicare.local" autocomplete="username" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full mt-2" style="padding:11px 16px;">Sign In</button>
+        </form>
+
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
+          <div class="text-xs font-semibold text-muted" style="text-transform:uppercase;letter-spacing:0.06em;">Quick Demo Accounts</div>
+          <div class="demo-grid">
+            <button type="button" class="demo-btn" data-email="admin@medicare.local" data-password="password123">
+              <strong>Admin</strong>
+              <span>admin@medicare.local</span>
+            </button>
+            <button type="button" class="demo-btn" data-email="dr.patel@medicare.local" data-password="password123">
+              <strong>Doctor</strong>
+              <span>dr.patel@medicare.local</span>
+            </button>
+            <button type="button" class="demo-btn" data-email="reception@medicare.local" data-password="password123">
+              <strong>Receptionist</strong>
+              <span>reception@medicare.local</span>
+            </button>
+            <button type="button" class="demo-btn" data-email="patient@medicare.local" data-password="password123">
+              <strong>Patient</strong>
+              <span>patient@medicare.local</span>
+            </button>
+          </div>
+          <p class="form-hint mt-2">All demo accounts use password: <strong>password123</strong></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

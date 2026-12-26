@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — MediCare HMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="stats-grid mb-4" id="statsGrid"></div>
+
+        <div class="dashboard-grid mb-4">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Appointments Overview (7-Day Window)</h2>
+                <p class="text-xs text-muted">Scheduled appointments from 3 days ago to 3 days ahead</p>
+              </div>
+              <a href="appointments.html" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="appointmentsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Operations Summary</h2>
+            </div>
+            <div class="card-body" id="operationsSummary"></div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Today's Appointments</h2>
+              <a href="appointments.html" class="btn btn-outline btn-sm">Manage</a>
+            </div>
+            <div class="table-wrap" id="todayAppointmentsWrap"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Unpaid Bills</h2>
+              <a href="billing.html" class="btn btn-outline btn-sm">Go to Billing</a>
+            </div>
+            <div class="table-wrap" id="unpaidBillsWrap"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
